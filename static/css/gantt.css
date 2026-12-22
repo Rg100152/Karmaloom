@@ -1,0 +1,47 @@
+.gantt-wrap { padding: 18px; }
+.gantt-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.gantt-legend { display: flex; gap: 12px; font-size: 12px; color: var(--muted); }
+.legend-item { display: flex; align-items: center; gap: 4px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.backlog { background: #9aa6c0; }
+.dot.progress { background: var(--accent); }
+.dot.review { background: #f5a524; }
+.dot.done { background: var(--success); }
+
+.gantt-body { display: flex; flex-direction: column; gap: 8px; }
+.gantt-row {
+  display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center;
+}
+.gantt-label { font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gantt-track {
+  position: relative; height: 26px; background: rgba(255,255,255,.04);
+  border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+}
+.gantt-bar {
+  position: absolute; top: 3px; height: 20px; border-radius: 4px;
+  display: flex; align-items: center; padding: 0 8px; font-size: 11px; color: #fff;
+  transition: left .4s ease, width .4s ease, background .2s ease;
+  animation: barGrow .5s ease;
+}
+@keyframes barGrow {
+  from { width: 0 !important; opacity: 0; }
+  to { opacity: 1; }
+}
+.gantt-bar .fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  background: rgba(255,255,255,.25);
+  transition: width .3s ease;
+}
+.gantt-bar .label { position: relative; z-index: 1; white-space: nowrap; }
+.gantt-bar.status-Backlog { background: #9aa6c0; }
+.gantt-bar.status-In-Progress { background: var(--accent); }
+.gantt-bar.status-Review { background: #f5a524; }
+.gantt-bar.status-Done { background: var(--success); }
+
+.gantt-scale {
+  display: grid; grid-template-columns: 180px 1fr; gap: 12px; margin-bottom: 6px;
+  font-size: 11px; color: var(--muted);
+}
+.gantt-scale .ticks { position: relative; height: 18px; }
+.gantt-scale .tick { position: absolute; transform: translateX(-50%); }
+.gantt-empty { color: var(--muted); padding: 20px; text-align: center; }

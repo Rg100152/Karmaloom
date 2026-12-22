@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karmaloom</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/kanban.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/gantt.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/toast.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}" />
+</head>
+<body>
+  {% include "partials/_header.html" %}
+  <main class="app-main">
+    {% include "partials/_kanban.html" %}
+    {% include "partials/_gantt.html" %}
+  </main>
+  {% include "partials/_toast.html" %}
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

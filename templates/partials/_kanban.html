@@ -1,0 +1,52 @@
+<section id="viewKanban" class="view active" aria-label="Kanban board">
+  <div class="kanban-board" id="kanbanBoard">
+    <div class="kanban-column" data-status="Backlog">
+      <div class="column-header"><span>Backlog</span><span class="count" data-count="Backlog">0</span></div>
+      <div class="column-body" data-dropzone="Backlog"></div>
+    </div>
+    <div class="kanban-column" data-status="In Progress">
+      <div class="column-header"><span>In Progress</span><span class="count" data-count="In Progress">0</span></div>
+      <div class="column-body" data-dropzone="In Progress"></div>
+    </div>
+    <div class="kanban-column" data-status="Review">
+      <div class="column-header"><span>Review</span><span class="count" data-count="Review">0</span></div>
+      <div class="column-body" data-dropzone="Review"></div>
+    </div>
+    <div class="kanban-column" data-status="Done">
+      <div class="column-header"><span>Done</span><span class="count" data-count="Done">0</span></div>
+      <div class="column-body" data-dropzone="Done"></div>
+    </div>
+  </div>
+</section>
+
+<div id="modalBackdrop" class="modal-backdrop" hidden></div>
+<div id="modalAdd" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card glass">
+    <div class="modal-head">
+      <h2 id="modalTitle">New Task</h2>
+      <button type="button" class="icon-btn" id="btnCloseModal" title="Close">×</button>
+    </div>
+    <form id="formAdd">
+      <label>Title<input name="title" required maxlength="120" /></label>
+      <label>Assignee<input name="assignee" value="Raj Gautam" /></label>
+      <label>Priority
+        <select name="priority">
+          <option>Low</option><option selected>Medium</option><option>High</option>
+        </select>
+      </label>
+      <label>Status
+        <select name="status">
+          <option selected>Backlog</option><option>In Progress</option><option>Review</option><option>Done</option>
+        </select>
+      </label>
+      <label>Start Date<input type="date" name="start_date" required /></label>
+      <label>End Date<input type="date" name="end_date" required /></label>
+      <label>Progress<input type="range" name="progress" min="0" max="100" value="0" />
+        <span class="range-val">0%</span></label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create</button>
+      </div>
+    </form>
+  </div>
+</div>

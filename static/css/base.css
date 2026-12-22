@@ -1,0 +1,68 @@
+:root {
+  --bg: #0b0f1a;
+  --bg-2: #11172a;
+  --glass: rgba(255,255,255,0.06);
+  --glass-strong: rgba(255,255,255,0.10);
+  --border: rgba(255,255,255,0.12);
+  --text: #e8ecf4;
+  --muted: #9aa6c0;
+  --accent: #7c5cff;
+  --accent-2: #3dd6c6;
+  --danger: #ff5c7a;
+  --success: #3dd6a0;
+  --shadow: 0 10px 40px rgba(0,0,0,0.45);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  background: radial-gradient(1200px 600px at 20% -10%, #1a1f3a, transparent),
+              radial-gradient(900px 500px at 90% 10%, #1a2a3a, transparent),
+              var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  font: inherit;
+  border: 1px solid var(--border);
+  background: var(--glass-strong);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(124,92,255,.25); }
+.btn:active { transform: translateY(0); }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: #fff; }
+.btn-ghost { background: transparent; }
+.btn-danger { background: linear-gradient(135deg, var(--danger), #ff8a5c); border: none; color: #fff; }
+
+input, select, textarea {
+  font: inherit;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  width: 100%;
+}
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+
+h1,h2,h3 { font-weight: 600; letter-spacing: -0.01em; }
+a { color: var(--accent-2); }
